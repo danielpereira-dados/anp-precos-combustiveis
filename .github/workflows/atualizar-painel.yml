@@ -1,0 +1,37 @@
+name: Atualizar painel
+
+# A ANP publica os dados do mês anterior nas primeiras semanas de cada mês.
+on:
+  schedule:
+    - cron: "0 9 15 * *"   # dia 15, 06h de Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      # Reaproveita os meses já baixados: só os arquivos novos são buscados na ANP.
+      - uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: anp-raw-${{ github.run_id }}
+          restore-keys: anp-raw-
+
+      - run: PYTHONPATH=src python -m anp_precos --desde 2024
+
+      - name: Publicar dados novos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/dados.json
+          git diff --cached --quiet || git commit -m "Atualiza dados do painel ($(date +%Y-%m))"
+          git push
