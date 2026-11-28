@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preços de Combustíveis no Brasil</title>
+<meta name="description" content="Painel com os preços de combustíveis coletados pela ANP: evolução mensal, etanol × gasolina por estado, bandeiras e diferenças de preço por município.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+  /* Layout: coluna única de leitura; cada bloco responde uma pergunta sobre o preço na bomba. */
+  :root {
+    --bg: #f6f7f5; --surface: #ffffff; --fg: #1d2420; --muted: #5d6862; --line: #dfe3df;
+    --accent: #0f6e5a; --accent-soft: #d9ece6; --warn: #b4531f; --grid: #e9ece9;
+    --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121614; --surface: #1a201d; --fg: #e5ebe7; --muted: #9aa69f; --line: #2c3430;
+            --accent: #4fc2a3; --accent-soft: #1f3a33; --warn: #e48a55; --grid: #252c28; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--sans); }
+  main { max-width: 960px; margin: 0 auto; padding: 32px max(16px, env(safe-area-inset-left)) 64px; display: grid; gap: 28px; }
+  header h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  header p { margin: 0; color: var(--muted); max-width: 68ch; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .kpi span { display: block; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
+  .kpi strong { font: 500 1.45rem var(--mono); font-variant-numeric: tabular-nums; }
+  section { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; min-width: 0; }
+  section h2 { font-size: 1.1rem; margin: 0 0 4px; }
+  section > p { margin: 0 0 14px; color: var(--muted); }
+  svg text { fill: var(--muted); font: 12px var(--sans); }
+  .legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; margin-top: 8px; }
+  .legenda i { display: inline-block; width: 12px; height: 3px; margin-right: 6px; vertical-align: middle; }
+  .tabela { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 500; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+  td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+  .pill { font-size: .75rem; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .pill.nao { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+  footer { color: var(--muted); font-size: .85rem; }
+  footer a { color: var(--accent); }
+  #erro { color: var(--warn); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Preços de combustíveis no Brasil</h1>
+    <p>Levantamento semanal da ANP em postos de todo o país, tratado por um pipeline em Python e DuckDB. Valores em R$ por litro (GNV em R$/m³), médias das coletas de cada mês.</p>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section>
+    <h2>Evolução do preço médio</h2>
+    <p id="serie-resumo">Média mensal das coletas, por produto.</p>
+    <div id="serie"></div>
+    <div class="legenda" id="serie-legenda"></div>
+  </section>
+
+  <section>
+    <h2>Etanol ou gasolina? Por estado</h2>
+    <p id="uf-resumo">Pela regra prática, o etanol compensa quando custa menos de 70% do preço da gasolina.</p>
+    <div class="tabela"><table id="uf"></table></div>
+  </section>
+
+  <section>
+    <h2>Gasolina por bandeira</h2>
+    <p>Preço médio no último mês, bandeiras com pelo menos 50 postos pesquisados.</p>
+    <div id="bandeira"></div>
+  </section>
+
+  <section>
+    <h2>Onde o preço mais varia dentro da mesma cidade</h2>
+    <p>Diferença entre o posto mais caro e o mais barato na gasolina, cidades com 10 ou mais postos pesquisados.</p>
+    <div class="tabela"><table id="variacao"></table></div>
+  </section>
+
+  <footer id="rodape"></footer>
+  <p id="erro" hidden></p>
+</main>
+
+<script>
+const PRODUTOS = [
+  ["GASOLINA", "var(--accent)"], ["ETANOL", "#c49a1a"], ["DIESEL S10", "var(--warn)"],
+];
+const brl = v => v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const mesBR = m => { const [a, n] = m.split("-"); return ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][+n - 1] + "/" + a.slice(2); };
+const el = (tag, attrs = {}, texto) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (texto != null) e.textContent = texto; return e; };
+
+function kpis(d) {
+  const r = d.resumo, s = d.serie_mensal.filter(x => x.produto === "GASOLINA");
+  const ult = s.at(-1), prim = s[0];
+  const varPct = ((ult.preco_medio / prim.preco_medio - 1) * 100);
+  const itens = [
+    ["Gasolina, " + mesBR(d.ultimo_mes), "R$ " + brl(ult.preco_medio)],
+    ["Variação desde " + mesBR(prim.mes), (varPct >= 0 ? "+" : "") + varPct.toFixed(1).replace(".", ",") + "%"],
+    ["Postos pesquisados", r.postos.toLocaleString("pt-BR")],
+    ["Coletas no período", r.coletas.toLocaleString("pt-BR")],
+  ];
+  document.getElementById("kpis").innerHTML = itens.map(([k, v]) => `<div class="kpi"><span>${k}</span><strong>${v}</strong></div>`).join("");
+}
+
+function serie(d) {
+  const W = 900, H = 300, L = 48, R = 16, T = 12, B = 30;
+  const comDados = [...new Set(d.serie_mensal.map(x => x.mes))].sort();
+  // Eixo com todos os meses do período, para que um mês não publicado apareça como intervalo.
+  const meses = [];
+  for (let [a, m] = comDados[0].split("-").map(Number); ; m === 12 ? (a++, m = 1) : m++) {
+    const chave = `${a}-${String(m).padStart(2, "0")}`; meses.push(chave);
+    if (chave === comDados.at(-1)) break;
+  }
+  const faltando = meses.filter(m => !comDados.includes(m));
+  if (faltando.length) document.getElementById("serie-resumo").textContent =
+    `Média mensal das coletas, por produto. A ANP não publicou dados de ${faltando.map(mesBR).join(", ")}.`;
+  const linhas = PRODUTOS.map(([p, cor]) => ({ p, cor, pts: d.serie_mensal.filter(x => x.produto === p) }));
+  const vals = linhas.flatMap(l => l.pts.map(x => x.preco_medio));
+  const min = Math.floor(Math.min(...vals) * 2) / 2, max = Math.ceil(Math.max(...vals) * 2) / 2;
+  const x = i => L + (W - L - R) * (meses.length === 1 ? 0.5 : i / (meses.length - 1));
+  const y = v => T + (H - T - B) * (1 - (v - min) / (max - min));
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Evolução do preço médio por produto" });
+  for (let v = min; v <= max + 1e-9; v += 0.5) {
+    svg.append(el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "var(--grid)" }));
+    svg.append(el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, brl(v)));
+  }
+  const passo = Math.ceil(meses.length / 9);
+  const ultimo = meses.length - 1;
+  meses.forEach((m, i) => { if ((i % passo === 0 && ultimo - i >= passo / 2) || i === ultimo) svg.append(el("text", { x: x(i), y: H - 8, "text-anchor": i === ultimo ? "end" : "middle" }, mesBR(m))); });
+  for (const l of linhas) {
+    const pts = l.pts.map(p => [x(meses.indexOf(p.mes)), y(p.preco_medio)]);
+    svg.append(el("polyline", { points: pts.map(p => p.join(",")).join(" "), fill: "none", stroke: l.cor, "stroke-width": 2.5 }));
+    const u = l.pts.at(-1), [ux, uy] = pts.at(-1);
+    svg.append(el("circle", { cx: ux, cy: uy, r: 4, fill: l.cor }));
+    for (const [i, p] of l.pts.entries()) { const c = el("circle", { cx: pts[i][0], cy: pts[i][1], r: 7, fill: "transparent" }); c.append(el("title", {}, `${l.p} · ${mesBR(p.mes)}: R$ ${brl(p.preco_medio)}`)); svg.append(c); }
+  }
+  document.getElementById("serie").replaceChildren(svg);
+  document.getElementById("serie-legenda").innerHTML = linhas.map(l => `<span><i style="background:${l.cor}"></i>${l.p}: R$ ${brl(l.pts.at(-1).preco_medio)}</span>`).join("");
+}
+
+function porUf(d) {
+  const compensa = d.por_uf.filter(u => u.etanol_compensa).length;
+  document.getElementById("uf-resumo").textContent =
+    `Em ${mesBR(d.ultimo_mes)}, o etanol compensou em ${compensa} de ${d.por_uf.length} estados (custava menos de 70% da gasolina).`;
+  document.getElementById("uf").innerHTML =
+    "<thead><tr><th>UF</th><th style='text-align:right'>Gasolina</th><th style='text-align:right'>Etanol</th><th style='text-align:right'>Etanol ÷ gasolina</th><th>Compensa?</th></tr></thead><tbody>" +
+    d.por_uf.map(u => `<tr><td>${u.uf}</td><td class="num">${brl(u.gasolina)}</td><td class="num">${brl(u.etanol)}</td><td class="num">${(u.razao_etanol_gasolina * 100).toFixed(1).replace(".", ",")}%</td><td><span class="pill ${u.etanol_compensa ? "" : "nao"}">${u.etanol_compensa ? "Etanol" : "Gasolina"}</span></td></tr>`).join("") + "</tbody>";
+}
+
+function porBandeira(d) {
+  // Gráfico de pontos: o eixo não começa em zero, por isso pontos (posição) e não barras (comprimento).
+  const W = 900, linha = 34, L = 110, R = 230, T = 26, H = T + d.por_bandeira.length * linha;
+  const precos = d.por_bandeira.map(b => b.gasolina);
+  const lo = Math.floor((Math.min(...precos) - 0.05) * 20) / 20, hi = Math.ceil((Math.max(...precos) + 0.05) * 20) / 20;
+  const x = v => L + (W - L - R) * (v - lo) / (hi - lo);
+  const branca = d.por_bandeira.find(b => b.bandeira === "BRANCA");
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Preço médio da gasolina por bandeira" });
+  for (let v = lo; v <= hi + 1e-9; v += 0.05) {
+    svg.append(el("line", { x1: x(v), x2: x(v), y1: T - 6, y2: H - 6, stroke: "var(--grid)" }));
+    svg.append(el("text", { x: x(v), y: 14, "text-anchor": "middle" }, brl(v)));
+  }
+  d.por_bandeira.forEach((b, i) => {
+    const yy = T + i * linha + linha / 2;
+    const destaque = b.bandeira === "BRANCA";
+    svg.append(el("text", { x: L - 12, y: yy + 4, "text-anchor": "end" }, b.bandeira));
+    svg.append(el("line", { x1: L, x2: x(b.gasolina), y1: yy, y2: yy, stroke: "var(--line)" }));
+    const c = el("circle", { cx: x(b.gasolina), cy: yy, r: 7, fill: destaque ? "var(--accent)" : "var(--muted)" });
+    c.append(el("title", {}, `${b.bandeira}: R$ ${brl(b.gasolina)} em ${b.postos} postos`));
+    svg.append(c);
+    const dif = branca && !destaque ? ` (+${((b.gasolina / branca.gasolina - 1) * 100).toFixed(1).replace(".", ",")}% vs. branca)` : "";
+    svg.append(el("text", { x: W - R + 12, y: yy + 4 }, `R$ ${brl(b.gasolina)}${dif}`));
+  });
+  document.getElementById("bandeira").replaceChildren(svg);
+}
+
+function variacao(d) {
+  document.getElementById("variacao").innerHTML =
+    "<thead><tr><th>Cidade</th><th style='text-align:right'>Postos</th><th style='text-align:right'>Menor</th><th style='text-align:right'>Maior</th><th style='text-align:right'>Diferença</th></tr></thead><tbody>" +
+    d.maior_variacao_municipio.map(m => `<tr><td>${m.municipio} (${m.uf})</td><td class="num">${m.postos}</td><td class="num">${brl(m.menor)}</td><td class="num">${brl(m.maior)}</td><td class="num">R$ ${brl(m.diferenca)}</td></tr>`).join("") + "</tbody>";
+}
+
+fetch("dados.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  kpis(d); serie(d); porUf(d); porBandeira(d); variacao(d);
+  document.getElementById("rodape").innerHTML =
+    `Fonte: <a href="https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis">${d.fonte}</a>. ` +
+    `Coletas de ${d.resumo.primeira_coleta.split("-").reverse().join("/")} a ${d.resumo.ultima_coleta.split("-").reverse().join("/")}. ` +
+    `Código: <a href="https://github.com/danielpereira-dados/anp-precos-combustiveis">github.com/danielpereira-dados/anp-precos-combustiveis</a>.`;
+}).catch(() => { const e = document.getElementById("erro"); e.hidden = false; e.textContent = "Não foi possível carregar os dados do painel."; });
+</script>
+</body>
+</html>

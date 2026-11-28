@@ -1,0 +1,1503 @@
+{
+ "atualizado_em": "2026-11-28T14:32Z",
+ "fonte": "ANP — Série histórica de preços de combustíveis (dados abertos)",
+ "ultimo_mes": "2026-10",
+ "paridade_etanol": 0.7,
+ "resumo": {
+  "coletas": 2348776,
+  "postos": 13235,
+  "municipios": 462,
+  "primeira_coleta": "2024-01-01",
+  "ultima_coleta": "2026-10-30"
+ },
+ "serie_mensal": [
+  {
+   "mes": "2024-01",
+   "produto": "DIESEL",
+   "preco_medio": 5.916,
+   "coletas": 10430
+  },
+  {
+   "mes": "2024-01",
+   "produto": "DIESEL S10",
+   "preco_medio": 5.992,
+   "coletas": 16573
+  },
+  {
+   "mes": "2024-01",
+   "produto": "ETANOL",
+   "preco_medio": 3.702,
+   "coletas": 19235
+  },
+  {
+   "mes": "2024-01",
+   "produto": "GASOLINA",
+   "preco_medio": 5.609,
+   "coletas": 22735
+  },
+  {
+   "mes": "2024-01",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 5.801,
+   "coletas": 17895
+  },
+  {
+   "mes": "2024-01",
+   "produto": "GNV",
+   "preco_medio": 4.74,
+   "coletas": 1784
+  },
+  {
+   "mes": "2024-02",
+   "produto": "DIESEL",
+   "preco_medio": 5.961,
+   "coletas": 8970
+  },
+  {
+   "mes": "2024-02",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.019,
+   "coletas": 14208
+  },
+  {
+   "mes": "2024-02",
+   "produto": "ETANOL",
+   "preco_medio": 3.813,
+   "coletas": 16477
+  },
+  {
+   "mes": "2024-02",
+   "produto": "GASOLINA",
+   "preco_medio": 5.774,
+   "coletas": 19457
+  },
+  {
+   "mes": "2024-02",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 5.961,
+   "coletas": 15160
+  },
+  {
+   "mes": "2024-02",
+   "produto": "GNV",
+   "preco_medio": 4.739,
+   "coletas": 1463
+  },
+  {
+   "mes": "2024-03",
+   "produto": "DIESEL",
+   "preco_medio": 5.924,
+   "coletas": 8743
+  },
+  {
+   "mes": "2024-03",
+   "produto": "DIESEL S10",
+   "preco_medio": 5.981,
+   "coletas": 13954
+  },
+  {
+   "mes": "2024-03",
+   "produto": "ETANOL",
+   "preco_medio": 3.827,
+   "coletas": 16107
+  },
+  {
+   "mes": "2024-03",
+   "produto": "GASOLINA",
+   "preco_medio": 5.765,
+   "coletas": 18955
+  },
+  {
+   "mes": "2024-03",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 5.951,
+   "coletas": 14844
+  },
+  {
+   "mes": "2024-03",
+   "produto": "GNV",
+   "preco_medio": 4.742,
+   "coletas": 1518
+  },
+  {
+   "mes": "2024-04",
+   "produto": "DIESEL",
+   "preco_medio": 5.941,
+   "coletas": 10188
+  },
+  {
+   "mes": "2024-04",
+   "produto": "DIESEL S10",
+   "preco_medio": 5.994,
+   "coletas": 16464
+  },
+  {
+   "mes": "2024-04",
+   "produto": "ETANOL",
+   "preco_medio": 3.997,
+   "coletas": 19066
+  },
+  {
+   "mes": "2024-04",
+   "produto": "GASOLINA",
+   "preco_medio": 5.822,
+   "coletas": 22464
+  },
+  {
+   "mes": "2024-04",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.007,
+   "coletas": 17672
+  },
+  {
+   "mes": "2024-04",
+   "produto": "GNV",
+   "preco_medio": 4.729,
+   "coletas": 1768
+  },
+  {
+   "mes": "2024-05",
+   "produto": "DIESEL",
+   "preco_medio": 5.943,
+   "coletas": 9034
+  },
+  {
+   "mes": "2024-05",
+   "produto": "DIESEL S10",
+   "preco_medio": 5.999,
+   "coletas": 14482
+  },
+  {
+   "mes": "2024-05",
+   "produto": "ETANOL",
+   "preco_medio": 4.06,
+   "coletas": 16890
+  },
+  {
+   "mes": "2024-05",
+   "produto": "GASOLINA",
+   "preco_medio": 5.872,
+   "coletas": 19892
+  },
+  {
+   "mes": "2024-05",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.06,
+   "coletas": 15460
+  },
+  {
+   "mes": "2024-05",
+   "produto": "GNV",
+   "preco_medio": 4.769,
+   "coletas": 1477
+  },
+  {
+   "mes": "2024-06",
+   "produto": "DIESEL",
+   "preco_medio": 5.933,
+   "coletas": 8629
+  },
+  {
+   "mes": "2024-06",
+   "produto": "DIESEL S10",
+   "preco_medio": 5.985,
+   "coletas": 13704
+  },
+  {
+   "mes": "2024-06",
+   "produto": "ETANOL",
+   "preco_medio": 4.048,
+   "coletas": 16022
+  },
+  {
+   "mes": "2024-06",
+   "produto": "GASOLINA",
+   "preco_medio": 5.864,
+   "coletas": 19022
+  },
+  {
+   "mes": "2024-06",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.054,
+   "coletas": 14930
+  },
+  {
+   "mes": "2024-06",
+   "produto": "GNV",
+   "preco_medio": 4.748,
+   "coletas": 1482
+  },
+  {
+   "mes": "2024-07",
+   "produto": "DIESEL",
+   "preco_medio": 5.994,
+   "coletas": 8726
+  },
+  {
+   "mes": "2024-07",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.049,
+   "coletas": 14441
+  },
+  {
+   "mes": "2024-07",
+   "produto": "ETANOL",
+   "preco_medio": 4.224,
+   "coletas": 17468
+  },
+  {
+   "mes": "2024-07",
+   "produto": "GASOLINA",
+   "preco_medio": 6.035,
+   "coletas": 20530
+  },
+  {
+   "mes": "2024-07",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.229,
+   "coletas": 15652
+  },
+  {
+   "mes": "2024-07",
+   "produto": "GNV",
+   "preco_medio": 4.717,
+   "coletas": 1761
+  },
+  {
+   "mes": "2024-08",
+   "produto": "DIESEL",
+   "preco_medio": 6.001,
+   "coletas": 7445
+  },
+  {
+   "mes": "2024-08",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.063,
+   "coletas": 12055
+  },
+  {
+   "mes": "2024-08",
+   "produto": "ETANOL",
+   "preco_medio": 4.281,
+   "coletas": 14670
+  },
+  {
+   "mes": "2024-08",
+   "produto": "GASOLINA",
+   "preco_medio": 6.117,
+   "coletas": 17279
+  },
+  {
+   "mes": "2024-08",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.308,
+   "coletas": 13170
+  },
+  {
+   "mes": "2024-08",
+   "produto": "GNV",
+   "preco_medio": 4.851,
+   "coletas": 1475
+  },
+  {
+   "mes": "2024-09",
+   "produto": "DIESEL",
+   "preco_medio": 5.992,
+   "coletas": 7996
+  },
+  {
+   "mes": "2024-09",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.05,
+   "coletas": 13379
+  },
+  {
+   "mes": "2024-09",
+   "produto": "ETANOL",
+   "preco_medio": 4.254,
+   "coletas": 16179
+  },
+  {
+   "mes": "2024-09",
+   "produto": "GASOLINA",
+   "preco_medio": 6.095,
+   "coletas": 19177
+  },
+  {
+   "mes": "2024-09",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.283,
+   "coletas": 14579
+  },
+  {
+   "mes": "2024-09",
+   "produto": "GNV",
+   "preco_medio": 4.823,
+   "coletas": 1685
+  },
+  {
+   "mes": "2024-10",
+   "produto": "DIESEL",
+   "preco_medio": 6.002,
+   "coletas": 7928
+  },
+  {
+   "mes": "2024-10",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.06,
+   "coletas": 13034
+  },
+  {
+   "mes": "2024-10",
+   "produto": "ETANOL",
+   "preco_medio": 4.233,
+   "coletas": 15814
+  },
+  {
+   "mes": "2024-10",
+   "produto": "GASOLINA",
+   "preco_medio": 6.103,
+   "coletas": 18706
+  },
+  {
+   "mes": "2024-10",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.297,
+   "coletas": 14257
+  },
+  {
+   "mes": "2024-10",
+   "produto": "GNV",
+   "preco_medio": 4.828,
+   "coletas": 1559
+  },
+  {
+   "mes": "2024-11",
+   "produto": "DIESEL",
+   "preco_medio": 6.023,
+   "coletas": 6728
+  },
+  {
+   "mes": "2024-11",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.08,
+   "coletas": 11226
+  },
+  {
+   "mes": "2024-11",
+   "produto": "ETANOL",
+   "preco_medio": 4.236,
+   "coletas": 13709
+  },
+  {
+   "mes": "2024-11",
+   "produto": "GASOLINA",
+   "preco_medio": 6.105,
+   "coletas": 16172
+  },
+  {
+   "mes": "2024-11",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.304,
+   "coletas": 12479
+  },
+  {
+   "mes": "2024-11",
+   "produto": "GNV",
+   "preco_medio": 4.788,
+   "coletas": 1372
+  },
+  {
+   "mes": "2024-12",
+   "produto": "DIESEL",
+   "preco_medio": 6.085,
+   "coletas": 7764
+  },
+  {
+   "mes": "2024-12",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.144,
+   "coletas": 12748
+  },
+  {
+   "mes": "2024-12",
+   "produto": "ETANOL",
+   "preco_medio": 4.274,
+   "coletas": 15669
+  },
+  {
+   "mes": "2024-12",
+   "produto": "GASOLINA",
+   "preco_medio": 6.144,
+   "coletas": 18631
+  },
+  {
+   "mes": "2024-12",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.342,
+   "coletas": 14320
+  },
+  {
+   "mes": "2024-12",
+   "produto": "GNV",
+   "preco_medio": 4.787,
+   "coletas": 1599
+  },
+  {
+   "mes": "2025-01",
+   "produto": "DIESEL",
+   "preco_medio": 6.131,
+   "coletas": 7463
+  },
+  {
+   "mes": "2025-01",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.186,
+   "coletas": 12317
+  },
+  {
+   "mes": "2025-01",
+   "produto": "ETANOL",
+   "preco_medio": 4.369,
+   "coletas": 14921
+  },
+  {
+   "mes": "2025-01",
+   "produto": "GASOLINA",
+   "preco_medio": 6.184,
+   "coletas": 17793
+  },
+  {
+   "mes": "2025-01",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.379,
+   "coletas": 13795
+  },
+  {
+   "mes": "2025-01",
+   "produto": "GNV",
+   "preco_medio": 4.821,
+   "coletas": 1527
+  },
+  {
+   "mes": "2025-02",
+   "produto": "DIESEL",
+   "preco_medio": 6.429,
+   "coletas": 7060
+  },
+  {
+   "mes": "2025-02",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.479,
+   "coletas": 11674
+  },
+  {
+   "mes": "2025-02",
+   "produto": "ETANOL",
+   "preco_medio": 4.546,
+   "coletas": 14164
+  },
+  {
+   "mes": "2025-02",
+   "produto": "GASOLINA",
+   "preco_medio": 6.367,
+   "coletas": 17015
+  },
+  {
+   "mes": "2025-02",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.558,
+   "coletas": 13111
+  },
+  {
+   "mes": "2025-02",
+   "produto": "GNV",
+   "preco_medio": 4.819,
+   "coletas": 1482
+  },
+  {
+   "mes": "2025-03",
+   "produto": "DIESEL",
+   "preco_medio": 6.404,
+   "coletas": 8152
+  },
+  {
+   "mes": "2025-03",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.456,
+   "coletas": 13700
+  },
+  {
+   "mes": "2025-03",
+   "produto": "ETANOL",
+   "preco_medio": 4.543,
+   "coletas": 16536
+  },
+  {
+   "mes": "2025-03",
+   "produto": "GASOLINA",
+   "preco_medio": 6.35,
+   "coletas": 19844
+  },
+  {
+   "mes": "2025-03",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.541,
+   "coletas": 15305
+  },
+  {
+   "mes": "2025-03",
+   "produto": "GNV",
+   "preco_medio": 4.819,
+   "coletas": 1728
+  },
+  {
+   "mes": "2025-04",
+   "produto": "DIESEL",
+   "preco_medio": 6.291,
+   "coletas": 7962
+  },
+  {
+   "mes": "2025-04",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.343,
+   "coletas": 13086
+  },
+  {
+   "mes": "2025-04",
+   "produto": "ETANOL",
+   "preco_medio": 4.506,
+   "coletas": 15895
+  },
+  {
+   "mes": "2025-04",
+   "produto": "GASOLINA",
+   "preco_medio": 6.316,
+   "coletas": 19037
+  },
+  {
+   "mes": "2025-04",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.51,
+   "coletas": 14694
+  },
+  {
+   "mes": "2025-04",
+   "produto": "GNV",
+   "preco_medio": 4.81,
+   "coletas": 1570
+  },
+  {
+   "mes": "2025-05",
+   "produto": "DIESEL",
+   "preco_medio": 6.137,
+   "coletas": 7475
+  },
+  {
+   "mes": "2025-05",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.191,
+   "coletas": 12341
+  },
+  {
+   "mes": "2025-05",
+   "produto": "ETANOL",
+   "preco_medio": 4.484,
+   "coletas": 14990
+  },
+  {
+   "mes": "2025-05",
+   "produto": "GASOLINA",
+   "preco_medio": 6.284,
+   "coletas": 18007
+  },
+  {
+   "mes": "2025-05",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.481,
+   "coletas": 13913
+  },
+  {
+   "mes": "2025-05",
+   "produto": "GNV",
+   "preco_medio": 4.796,
+   "coletas": 1513
+  },
+  {
+   "mes": "2025-06",
+   "produto": "DIESEL",
+   "preco_medio": 6.041,
+   "coletas": 7659
+  },
+  {
+   "mes": "2025-06",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.094,
+   "coletas": 13016
+  },
+  {
+   "mes": "2025-06",
+   "produto": "ETANOL",
+   "preco_medio": 4.42,
+   "coletas": 16092
+  },
+  {
+   "mes": "2025-06",
+   "produto": "GASOLINA",
+   "preco_medio": 6.226,
+   "coletas": 19122
+  },
+  {
+   "mes": "2025-06",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.429,
+   "coletas": 14762
+  },
+  {
+   "mes": "2025-06",
+   "produto": "GNV",
+   "preco_medio": 4.781,
+   "coletas": 1688
+  },
+  {
+   "mes": "2025-07",
+   "produto": "DIESEL",
+   "preco_medio": 6.05,
+   "coletas": 6911
+  },
+  {
+   "mes": "2025-07",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.103,
+   "coletas": 11693
+  },
+  {
+   "mes": "2025-07",
+   "produto": "ETANOL",
+   "preco_medio": 4.376,
+   "coletas": 14455
+  },
+  {
+   "mes": "2025-07",
+   "produto": "GASOLINA",
+   "preco_medio": 6.211,
+   "coletas": 17232
+  },
+  {
+   "mes": "2025-07",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.416,
+   "coletas": 13494
+  },
+  {
+   "mes": "2025-07",
+   "produto": "GNV",
+   "preco_medio": 4.778,
+   "coletas": 1531
+  },
+  {
+   "mes": "2025-08",
+   "produto": "DIESEL",
+   "preco_medio": 6.067,
+   "coletas": 5408
+  },
+  {
+   "mes": "2025-08",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.123,
+   "coletas": 9535
+  },
+  {
+   "mes": "2025-08",
+   "produto": "ETANOL",
+   "preco_medio": 4.366,
+   "coletas": 11996
+  },
+  {
+   "mes": "2025-08",
+   "produto": "GASOLINA",
+   "preco_medio": 6.182,
+   "coletas": 14266
+  },
+  {
+   "mes": "2025-08",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.399,
+   "coletas": 11361
+  },
+  {
+   "mes": "2025-08",
+   "produto": "GNV",
+   "preco_medio": 4.663,
+   "coletas": 1356
+  },
+  {
+   "mes": "2025-09",
+   "produto": "DIESEL",
+   "preco_medio": 6.062,
+   "coletas": 6410
+  },
+  {
+   "mes": "2025-09",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.117,
+   "coletas": 11273
+  },
+  {
+   "mes": "2025-09",
+   "produto": "ETANOL",
+   "preco_medio": 4.423,
+   "coletas": 14296
+  },
+  {
+   "mes": "2025-09",
+   "produto": "GASOLINA",
+   "preco_medio": 6.192,
+   "coletas": 17103
+  },
+  {
+   "mes": "2025-09",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.407,
+   "coletas": 13556
+  },
+  {
+   "mes": "2025-09",
+   "produto": "GNV",
+   "preco_medio": 4.642,
+   "coletas": 1630
+  },
+  {
+   "mes": "2025-10",
+   "produto": "DIESEL",
+   "preco_medio": 6.048,
+   "coletas": 6569
+  },
+  {
+   "mes": "2025-10",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.104,
+   "coletas": 11174
+  },
+  {
+   "mes": "2025-10",
+   "produto": "ETANOL",
+   "preco_medio": 4.449,
+   "coletas": 13908
+  },
+  {
+   "mes": "2025-10",
+   "produto": "GASOLINA",
+   "preco_medio": 6.215,
+   "coletas": 16621
+  },
+  {
+   "mes": "2025-10",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.419,
+   "coletas": 13150
+  },
+  {
+   "mes": "2025-10",
+   "produto": "GNV",
+   "preco_medio": 4.66,
+   "coletas": 1437
+  },
+  {
+   "mes": "2025-11",
+   "produto": "DIESEL",
+   "preco_medio": 6.058,
+   "coletas": 6757
+  },
+  {
+   "mes": "2025-11",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.108,
+   "coletas": 11112
+  },
+  {
+   "mes": "2025-11",
+   "produto": "ETANOL",
+   "preco_medio": 4.444,
+   "coletas": 13742
+  },
+  {
+   "mes": "2025-11",
+   "produto": "GASOLINA",
+   "preco_medio": 6.188,
+   "coletas": 16423
+  },
+  {
+   "mes": "2025-11",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.389,
+   "coletas": 12901
+  },
+  {
+   "mes": "2025-11",
+   "produto": "GNV",
+   "preco_medio": 4.65,
+   "coletas": 1289
+  },
+  {
+   "mes": "2025-12",
+   "produto": "DIESEL",
+   "preco_medio": 6.062,
+   "coletas": 8142
+  },
+  {
+   "mes": "2025-12",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.113,
+   "coletas": 13613
+  },
+  {
+   "mes": "2025-12",
+   "produto": "ETANOL",
+   "preco_medio": 4.53,
+   "coletas": 16747
+  },
+  {
+   "mes": "2025-12",
+   "produto": "GASOLINA",
+   "preco_medio": 6.203,
+   "coletas": 19948
+  },
+  {
+   "mes": "2025-12",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.405,
+   "coletas": 15641
+  },
+  {
+   "mes": "2025-12",
+   "produto": "GNV",
+   "preco_medio": 4.596,
+   "coletas": 1489
+  },
+  {
+   "mes": "2026-01",
+   "produto": "DIESEL",
+   "preco_medio": 6.106,
+   "coletas": 7114
+  },
+  {
+   "mes": "2026-01",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.162,
+   "coletas": 11985
+  },
+  {
+   "mes": "2026-01",
+   "produto": "ETANOL",
+   "preco_medio": 4.709,
+   "coletas": 14504
+  },
+  {
+   "mes": "2026-01",
+   "produto": "GASOLINA",
+   "preco_medio": 6.326,
+   "coletas": 17221
+  },
+  {
+   "mes": "2026-01",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.527,
+   "coletas": 13509
+  },
+  {
+   "mes": "2026-01",
+   "produto": "GNV",
+   "preco_medio": 4.544,
+   "coletas": 1326
+  },
+  {
+   "mes": "2026-02",
+   "produto": "DIESEL",
+   "preco_medio": 6.095,
+   "coletas": 7166
+  },
+  {
+   "mes": "2026-02",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.152,
+   "coletas": 11849
+  },
+  {
+   "mes": "2026-02",
+   "produto": "ETANOL",
+   "preco_medio": 4.768,
+   "coletas": 14454
+  },
+  {
+   "mes": "2026-02",
+   "produto": "GASOLINA",
+   "preco_medio": 6.312,
+   "coletas": 17094
+  },
+  {
+   "mes": "2026-02",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.513,
+   "coletas": 13383
+  },
+  {
+   "mes": "2026-02",
+   "produto": "GNV",
+   "preco_medio": 4.447,
+   "coletas": 1074
+  },
+  {
+   "mes": "2026-03",
+   "produto": "DIESEL",
+   "preco_medio": 7.009,
+   "coletas": 8203
+  },
+  {
+   "mes": "2026-03",
+   "produto": "DIESEL S10",
+   "preco_medio": 7.078,
+   "coletas": 13981
+  },
+  {
+   "mes": "2026-03",
+   "produto": "ETANOL",
+   "preco_medio": 4.864,
+   "coletas": 17191
+  },
+  {
+   "mes": "2026-03",
+   "produto": "GASOLINA",
+   "preco_medio": 6.603,
+   "coletas": 20349
+  },
+  {
+   "mes": "2026-03",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.792,
+   "coletas": 15848
+  },
+  {
+   "mes": "2026-03",
+   "produto": "GNV",
+   "preco_medio": 4.442,
+   "coletas": 1591
+  },
+  {
+   "mes": "2026-05",
+   "produto": "DIESEL",
+   "preco_medio": 7.039,
+   "coletas": 7318
+  },
+  {
+   "mes": "2026-05",
+   "produto": "DIESEL S10",
+   "preco_medio": 7.214,
+   "coletas": 12238
+  },
+  {
+   "mes": "2026-05",
+   "produto": "ETANOL",
+   "preco_medio": 4.613,
+   "coletas": 14767
+  },
+  {
+   "mes": "2026-05",
+   "produto": "GASOLINA",
+   "preco_medio": 6.678,
+   "coletas": 17465
+  },
+  {
+   "mes": "2026-05",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.879,
+   "coletas": 13491
+  },
+  {
+   "mes": "2026-05",
+   "produto": "GNV",
+   "preco_medio": 4.63,
+   "coletas": 1344
+  },
+  {
+   "mes": "2026-06",
+   "produto": "DIESEL",
+   "preco_medio": 6.874,
+   "coletas": 8466
+  },
+  {
+   "mes": "2026-06",
+   "produto": "DIESEL S10",
+   "preco_medio": 7.12,
+   "coletas": 14290
+  },
+  {
+   "mes": "2026-06",
+   "produto": "ETANOL",
+   "preco_medio": 4.447,
+   "coletas": 17343
+  },
+  {
+   "mes": "2026-06",
+   "produto": "GASOLINA",
+   "preco_medio": 6.657,
+   "coletas": 20390
+  },
+  {
+   "mes": "2026-06",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.856,
+   "coletas": 15721
+  },
+  {
+   "mes": "2026-06",
+   "produto": "GNV",
+   "preco_medio": 4.668,
+   "coletas": 1665
+  },
+  {
+   "mes": "2026-07",
+   "produto": "DIESEL",
+   "preco_medio": 6.699,
+   "coletas": 7867
+  },
+  {
+   "mes": "2026-07",
+   "produto": "DIESEL S10",
+   "preco_medio": 7.003,
+   "coletas": 13315
+  },
+  {
+   "mes": "2026-07",
+   "produto": "ETANOL",
+   "preco_medio": 4.342,
+   "coletas": 16100
+  },
+  {
+   "mes": "2026-07",
+   "produto": "GASOLINA",
+   "preco_medio": 6.618,
+   "coletas": 18876
+  },
+  {
+   "mes": "2026-07",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.812,
+   "coletas": 14448
+  },
+  {
+   "mes": "2026-07",
+   "produto": "GNV",
+   "preco_medio": 4.742,
+   "coletas": 1443
+  },
+  {
+   "mes": "2026-08",
+   "produto": "DIESEL",
+   "preco_medio": 6.598,
+   "coletas": 8305
+  },
+  {
+   "mes": "2026-08",
+   "produto": "DIESEL S10",
+   "preco_medio": 6.942,
+   "coletas": 14031
+  },
+  {
+   "mes": "2026-08",
+   "produto": "ETANOL",
+   "preco_medio": 4.246,
+   "coletas": 16850
+  },
+  {
+   "mes": "2026-08",
+   "produto": "GASOLINA",
+   "preco_medio": 6.568,
+   "coletas": 19803
+  },
+  {
+   "mes": "2026-08",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.771,
+   "coletas": 15203
+  },
+  {
+   "mes": "2026-08",
+   "produto": "GNV",
+   "preco_medio": 4.81,
+   "coletas": 1579
+  },
+  {
+   "mes": "2026-09",
+   "produto": "DIESEL",
+   "preco_medio": 6.786,
+   "coletas": 8180
+  },
+  {
+   "mes": "2026-09",
+   "produto": "DIESEL S10",
+   "preco_medio": 7.17,
+   "coletas": 13682
+  },
+  {
+   "mes": "2026-09",
+   "produto": "ETANOL",
+   "preco_medio": 4.318,
+   "coletas": 16508
+  },
+  {
+   "mes": "2026-09",
+   "produto": "GASOLINA",
+   "preco_medio": 6.558,
+   "coletas": 19347
+  },
+  {
+   "mes": "2026-09",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.756,
+   "coletas": 14862
+  },
+  {
+   "mes": "2026-09",
+   "produto": "GNV",
+   "preco_medio": 4.876,
+   "coletas": 1458
+  },
+  {
+   "mes": "2026-10",
+   "produto": "DIESEL",
+   "preco_medio": 7.067,
+   "coletas": 7860
+  },
+  {
+   "mes": "2026-10",
+   "produto": "DIESEL S10",
+   "preco_medio": 7.348,
+   "coletas": 13129
+  },
+  {
+   "mes": "2026-10",
+   "produto": "ETANOL",
+   "preco_medio": 4.37,
+   "coletas": 15950
+  },
+  {
+   "mes": "2026-10",
+   "produto": "GASOLINA",
+   "preco_medio": 6.537,
+   "coletas": 18719
+  },
+  {
+   "mes": "2026-10",
+   "produto": "GASOLINA ADITIVADA",
+   "preco_medio": 6.738,
+   "coletas": 14323
+  },
+  {
+   "mes": "2026-10",
+   "produto": "GNV",
+   "preco_medio": 4.888,
+   "coletas": 1484
+  }
+ ],
+ "por_uf": [
+  {
+   "uf": "MT",
+   "gasolina": 6.82,
+   "etanol": 4.08,
+   "razao_etanol_gasolina": 0.599,
+   "etanol_compensa": true
+  },
+  {
+   "uf": "SP",
+   "gasolina": 6.38,
+   "etanol": 3.91,
+   "razao_etanol_gasolina": 0.613,
+   "etanol_compensa": true
+  },
+  {
+   "uf": "MS",
+   "gasolina": 6.54,
+   "etanol": 4.07,
+   "razao_etanol_gasolina": 0.622,
+   "etanol_compensa": true
+  },
+  {
+   "uf": "GO",
+   "gasolina": 6.46,
+   "etanol": 4.07,
+   "razao_etanol_gasolina": 0.63,
+   "etanol_compensa": true
+  },
+  {
+   "uf": "PR",
+   "gasolina": 6.52,
+   "etanol": 4.2,
+   "razao_etanol_gasolina": 0.644,
+   "etanol_compensa": true
+  },
+  {
+   "uf": "MG",
+   "gasolina": 6.32,
+   "etanol": 4.23,
+   "razao_etanol_gasolina": 0.669,
+   "etanol_compensa": true
+  },
+  {
+   "uf": "DF",
+   "gasolina": 6.51,
+   "etanol": 4.38,
+   "razao_etanol_gasolina": 0.674,
+   "etanol_compensa": true
+  },
+  {
+   "uf": "BA",
+   "gasolina": 6.79,
+   "etanol": 4.6,
+   "razao_etanol_gasolina": 0.677,
+   "etanol_compensa": true
+  },
+  {
+   "uf": "AC",
+   "gasolina": 7.39,
+   "etanol": 5.03,
+   "razao_etanol_gasolina": 0.68,
+   "etanol_compensa": true
+  },
+  {
+   "uf": "AM",
+   "gasolina": 7.33,
+   "etanol": 5.06,
+   "razao_etanol_gasolina": 0.69,
+   "etanol_compensa": true
+  },
+  {
+   "uf": "RO",
+   "gasolina": 7.39,
+   "etanol": 5.17,
+   "razao_etanol_gasolina": 0.7,
+   "etanol_compensa": true
+  },
+  {
+   "uf": "RR",
+   "gasolina": 7.57,
+   "etanol": 5.38,
+   "razao_etanol_gasolina": 0.711,
+   "etanol_compensa": false
+  },
+  {
+   "uf": "PA",
+   "gasolina": 6.75,
+   "etanol": 4.83,
+   "razao_etanol_gasolina": 0.715,
+   "etanol_compensa": false
+  },
+  {
+   "uf": "SC",
+   "gasolina": 6.39,
+   "etanol": 4.59,
+   "razao_etanol_gasolina": 0.718,
+   "etanol_compensa": false
+  },
+  {
+   "uf": "TO",
+   "gasolina": 6.9,
+   "etanol": 4.97,
+   "razao_etanol_gasolina": 0.719,
+   "etanol_compensa": false
+  },
+  {
+   "uf": "PI",
+   "gasolina": 6.69,
+   "etanol": 4.83,
+   "razao_etanol_gasolina": 0.722,
+   "etanol_compensa": false
+  },
+  {
+   "uf": "PE",
+   "gasolina": 6.85,
+   "etanol": 4.96,
+   "razao_etanol_gasolina": 0.725,
+   "etanol_compensa": false
+  },
+  {
+   "uf": "RJ",
+   "gasolina": 6.65,
+   "etanol": 4.83,
+   "razao_etanol_gasolina": 0.726,
+   "etanol_compensa": false
+  },
+  {
+   "uf": "ES",
+   "gasolina": 6.51,
+   "etanol": 4.73,
+   "razao_etanol_gasolina": 0.726,
+   "etanol_compensa": false
+  },
+  {
+   "uf": "PB",
+   "gasolina": 6.4,
+   "etanol": 4.67,
+   "razao_etanol_gasolina": 0.73,
+   "etanol_compensa": false
+  },
+  {
+   "uf": "AL",
+   "gasolina": 6.77,
+   "etanol": 5.0,
+   "razao_etanol_gasolina": 0.738,
+   "etanol_compensa": false
+  },
+  {
+   "uf": "CE",
+   "gasolina": 6.95,
+   "etanol": 5.18,
+   "razao_etanol_gasolina": 0.746,
+   "etanol_compensa": false
+  },
+  {
+   "uf": "RS",
+   "gasolina": 6.26,
+   "etanol": 4.69,
+   "razao_etanol_gasolina": 0.749,
+   "etanol_compensa": false
+  },
+  {
+   "uf": "SE",
+   "gasolina": 6.94,
+   "etanol": 5.25,
+   "razao_etanol_gasolina": 0.756,
+   "etanol_compensa": false
+  },
+  {
+   "uf": "MA",
+   "gasolina": 6.66,
+   "etanol": 5.13,
+   "razao_etanol_gasolina": 0.77,
+   "etanol_compensa": false
+  },
+  {
+   "uf": "RN",
+   "gasolina": 6.67,
+   "etanol": 5.15,
+   "razao_etanol_gasolina": 0.772,
+   "etanol_compensa": false
+  },
+  {
+   "uf": "AP",
+   "gasolina": 6.46,
+   "etanol": 5.77,
+   "razao_etanol_gasolina": 0.893,
+   "etanol_compensa": false
+  }
+ ],
+ "por_bandeira": [
+  {
+   "bandeira": "BRANCA",
+   "gasolina": 6.431,
+   "postos": 2059
+  },
+  {
+   "bandeira": "ALE",
+   "gasolina": 6.471,
+   "postos": 160
+  },
+  {
+   "bandeira": "RAIZEN",
+   "gasolina": 6.566,
+   "postos": 874
+  },
+  {
+   "bandeira": "IPIRANGA",
+   "gasolina": 6.579,
+   "postos": 1178
+  },
+  {
+   "bandeira": "VIBRA",
+   "gasolina": 6.64,
+   "postos": 1257
+  }
+ ],
+ "maior_variacao_municipio": [
+  {
+   "uf": "SP",
+   "municipio": "SAO PAULO",
+   "postos": 290,
+   "menor": 5.49,
+   "maior": 8.97,
+   "diferenca": 3.48
+  },
+  {
+   "uf": "SP",
+   "municipio": "SAO BERNARDO DO CAMPO",
+   "postos": 23,
+   "menor": 5.69,
+   "maior": 7.89,
+   "diferenca": 2.2
+  },
+  {
+   "uf": "SP",
+   "municipio": "GUARUJA",
+   "postos": 10,
+   "menor": 5.88,
+   "maior": 7.99,
+   "diferenca": 2.11
+  },
+  {
+   "uf": "SP",
+   "municipio": "BARUERI",
+   "postos": 20,
+   "menor": 6.09,
+   "maior": 7.99,
+   "diferenca": 1.9
+  },
+  {
+   "uf": "SP",
+   "municipio": "SANTOS",
+   "postos": 16,
+   "menor": 5.84,
+   "maior": 7.39,
+   "diferenca": 1.55
+  },
+  {
+   "uf": "PR",
+   "municipio": "LONDRINA",
+   "postos": 21,
+   "menor": 5.87,
+   "maior": 7.38,
+   "diferenca": 1.51
+  },
+  {
+   "uf": "SP",
+   "municipio": "ARARAQUARA",
+   "postos": 25,
+   "menor": 5.39,
+   "maior": 6.89,
+   "diferenca": 1.5
+  },
+  {
+   "uf": "SP",
+   "municipio": "SAO CAETANO DO SUL",
+   "postos": 17,
+   "menor": 5.59,
+   "maior": 7.09,
+   "diferenca": 1.5
+  },
+  {
+   "uf": "SP",
+   "municipio": "ITAPETININGA",
+   "postos": 12,
+   "menor": 5.49,
+   "maior": 6.99,
+   "diferenca": 1.5
+  },
+  {
+   "uf": "GO",
+   "municipio": "APARECIDA DE GOIANIA",
+   "postos": 31,
+   "menor": 5.36,
+   "maior": 6.84,
+   "diferenca": 1.48
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+[project]
+name = "anp-precos-combustiveis"
+version = "1.0.0"
+description = "Pipeline e painel dos preços de combustíveis no Brasil, com dados abertos da ANP"
+requires-python = ">=3.10"
+dependencies = ["requests>=2.31", "duckdb>=1.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

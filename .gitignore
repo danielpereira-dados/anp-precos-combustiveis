@@ -1,0 +1,17 @@
+# Dados brutos e banco local: regenerados pelo pipeline, não vão para o Git
+data/
+*.duckdb
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Segredos (o projeto não usa nenhum, mas por garantia)
+.env
+*.env
+
+# Log local do pipeline
+pipeline.log
