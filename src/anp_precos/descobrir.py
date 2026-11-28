@@ -9,6 +9,7 @@ produtos de cada nome.
 from __future__ import annotations
 
 import re
+import time
 from dataclasses import dataclass
 
 import requests
@@ -17,7 +18,11 @@ PAGINA = (
     "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/"
     "serie-historica-de-precos-de-combustiveis"
 )
-CABECALHOS = {"User-Agent": "anp-precos-combustiveis/1.0 (projeto de portfolio)"}
+CABECALHOS = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,text/csv;q=0.9,*/*;q=0.8",
+    "Accept-Language": "pt-BR,pt;q=0.9",
+}
 
 # Links mensais ficam em .../shpc/dsan/<ano>/<arquivo>.csv
 _LINK = re.compile(r'href="(?P<url>[^"]*/shpc/dsan/(?P<ano>\d{4})/(?P<arquivo>[^"/]+\.csv))"')
@@ -67,7 +72,14 @@ def extrair_links(html: str) -> list[ArquivoMensal]:
     return sorted(vistos.values())
 
 
-def descobrir(desde_ano: int = 2024, timeout: int = 60) -> list[ArquivoMensal]:
-    resposta = requests.get(PAGINA, headers=CABECALHOS, timeout=timeout)
-    resposta.raise_for_status()
-    return [a for a in extrair_links(resposta.text) if a.ano >= desde_ano]
+def descobrir(desde_ano: int = 2024, timeout: int = 60, tentativas: int = 4) -> list[ArquivoMensal]:
+    for tentativa in range(1, tentativas + 1):
+        try:
+            resposta = requests.get(PAGINA, headers=CABECALHOS, timeout=timeout)
+            resposta.raise_for_status()
+            return [a for a in extrair_links(resposta.text) if a.ano >= desde_ano]
+        except requests.RequestException:
+            if tentativa == tentativas:
+                raise
+            time.sleep(10 * tentativa)
+    raise RuntimeError("inalcançável")
