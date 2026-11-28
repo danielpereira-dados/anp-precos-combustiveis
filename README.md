@@ -61,4 +61,4 @@ Python · requests · DuckDB · SQL · GitHub Actions · GitHub Pages · HTML/SV
 
 ---
 
-Feito por [Daniel Silva Pereira](https://www.linkedin.com/in/daniel-da-silva-pereira-17224219a/), analista de dados.
+Feito por [Daniel da Silva Pereira](https://www.linkedin.com/in/daniel-da-silva-pereira-17224219a/), analista de dados.
