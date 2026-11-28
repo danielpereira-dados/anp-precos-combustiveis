@@ -1,6 +1,6 @@
 # Preços de combustíveis no Brasil
 
-Pipeline em Python que coleta, trata e analisa o levantamento de preços de combustíveis da ANP, e publica um painel web atualizado todo mês.
+Pipeline em Python que coleta, trata e analisa o levantamento de preços de combustíveis da ANP, e publica um painel web estático.
 
 **Painel:** https://danielpereira-dados.github.io/anp-precos-combustiveis/
 
@@ -49,7 +49,7 @@ Depois, abra `docs/index.html` com um servidor local (`python -m http.server -d 
 ## Automação
 
 - **Testes** a cada push (`.github/workflows/testes.yml`).
-- **Atualização mensal** do painel no dia 15 (`.github/workflows/atualizar-painel.yml`), reaproveitando em cache os meses já baixados.
+- **Atualização do painel:** o site da ANP (gov.br) recusa conexões vindas dos servidores do GitHub Actions, então a atualização roda a partir de uma máquina no Brasil: `PYTHONPATH=src python -m anp_precos` e um commit de `docs/dados.json`. O workflow `atualizar-painel.yml` fica desativado e documenta o fluxo para um runner próprio.
 
 ## Stack
 
